@@ -17,6 +17,8 @@ Chaque script est rangé dans le dossier de sa catégorie. En haut de chaque fic
 | [Bâtiments style SNK](outils/batiments-snk.lua) | Outils | `ServerStorage > Batiments` (ModuleScript) |
 | [Générateur de terrain](outils/ile-generateur.lua) | Outils | `ServerStorage > IleGenerateur` (ModuleScript) |
 | [Fusion anti-lag](outils/fusion-maison.lua) | Outils | `ServerStorage > FusionMaison` (ModuleScript) |
+| [Ajouter un accessoire au Rig sélectionné](outils/ajouter-accessoire.lua) | Outils | Barre de commande de Studio (à coller) |
+| [Enlever les cheveux / chapeaux du Rig sélectionné](outils/enlever-accessoires-tete.lua) | Outils | Barre de commande de Studio (à coller) |
 
 ## ⚠️ Ne pas modifier les `.lua` directement
 

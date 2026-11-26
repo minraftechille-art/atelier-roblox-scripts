@@ -2,6 +2,9 @@
 
 Toutes les étapes importantes du jeu, de la plus récente à la plus ancienne.
 
+## 2026-11-26
+- Deux commandes Studio pour habiller les personnages : [ajouter un accessoire](scripts/outils/ajouter-accessoire.lua) (cheveux, chapeau, ceinture…) sur le Rig sélectionné, et [enlever les accessoires de la tête](scripts/outils/enlever-accessoires-tete.lua).
+
 ## 2026-11-17
 - Réorganisation du dépôt : page d'accueil « Par où commencer ? », sommaire [docs/](docs/README.md), carte du monde [docs/MONDE.md](docs/MONDE.md), index des [scripts](scripts/README.md), dossiers `interface/` et `systemes/` prêts.
 - Nouveaux formulaires d'issues : **bug** et **idée**. Étiquettes par membre : `claude`, `lucas`, `joris`.

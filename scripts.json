@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-13",
+  "updated_at": "2026-11-26",
   "scripts": [
     {
       "id": "lave-mortelle",
@@ -53,6 +53,32 @@
       "location": "ServerStorage > FusionMaison (ModuleScript)",
       "language": "lua",
       "code": "-- Fusionne les pièces d'une maison par groupe (matériau + couleur) pour réduire le lag\nreturn function(house)\n\tlocal groups = {}\n\tfor _, p in ipairs(house:GetChildren()) do\n\t\tif p.ClassName == \"Part\" then\n\t\t\tlocal key = p.Material.Name .. \"|\" .. p.Color:ToHex() .. \"|\" .. p.Transparency .. \"|\" .. p.Reflectance\n\t\t\tgroups[key] = groups[key] or {}\n\t\t\ttable.insert(groups[key], p)\n\t\tend\n\tend\n\tlocal before, after = 0, 0\n\tfor _, list in pairs(groups) do\n\t\tbefore += #list\n\t\tif #list > 1 then\n\t\t\tlocal first = table.remove(list, 1)\n\t\t\tlocal ok, u = pcall(function() return first:UnionAsync(list) end)\n\t\t\tif ok and u then\n\t\t\t\tu.UsePartColor = true\n\t\t\t\tu.Color = first.Color\n\t\t\t\tu.Material = first.Material\n\t\t\t\tu.Reflectance = first.Reflectance\n\t\t\t\tu.Transparency = first.Transparency\n\t\t\t\tu.CollisionFidelity = Enum.CollisionFidelity.Box\n\t\t\t\tu.Anchored = true\n\t\t\t\tu.CastShadow = first.Material ~= Enum.Material.Wood and first.Material ~= Enum.Material.Glass\n\t\t\t\tu.Name = first.Material.Name\n\t\t\t\tu.Parent = house\n\t\t\t\tfirst:Destroy()\n\t\t\t\tfor _, p in ipairs(list) do p:Destroy() end\n\t\t\t\tafter += 1\n\t\t\telse\n\t\t\t\tafter += #list + 1\n\t\t\tend\n\t\telse\n\t\t\tafter += 1\n\t\tend\n\tend\n\treturn before, after\nend\n"
+    },
+    {
+      "id": "ajouter-accessoire",
+      "name": "Ajouter un accessoire au Rig sélectionné",
+      "project": "Personnages",
+      "category": "Outils",
+      "status": "Terminé",
+      "author": "Claude Code",
+      "date": "2026-11-26",
+      "description": "Commande Studio : met un accessoire de la boutique Roblox (cheveux, chapeau, ceinture...) sur le Rig sélectionné et le soude au bon endroit. Il suffit de changer l'ID.",
+      "location": "Barre de commande de Studio (à coller, pas un script du jeu)",
+      "language": "lua",
+      "code": "-- Ajoute un accessoire (cheveux, chapeau, ceinture...) sur le Rig sélectionné\n-- 1) Sélectionne un Rig (ou une de ses parties) dans la vue 3D ou l'Explorer\n-- 2) Change le numéro ID ci-dessous (le nombre dans l'adresse de la boutique Roblox)\n-- 3) Colle tout dans la barre de commande en bas de Studio et fais Ctrl+Entrée\nlocal ID = 110306212461071\n\nlocal s = game:GetService(\"Selection\"):Get()[1]\nlocal rig = s and (s:FindFirstChildOfClass(\"Humanoid\") and s or s:FindFirstAncestorWhichIsA(\"Model\"))\nif not (rig and rig:FindFirstChildOfClass(\"Humanoid\")) then\n\twarn(\"Selectionne un Rig d'abord !\")\n\treturn\nend\n\nlocal a = game:GetService(\"InsertService\"):LoadAsset(ID):FindFirstChildWhichIsA(\"Accessory\", true)\nrig:FindFirstChildOfClass(\"Humanoid\"):AddAccessory(a)\n\nlocal h = a.Handle\nh.CanCollide = false\nh.Massless = true\n-- en mode éditeur, AddAccessory place l'accessoire mais ne le soude pas : on le soude nous-mêmes\nlocal at = h:FindFirstChildWhichIsA(\"Attachment\")\nfor _, p in rig:GetChildren() do\n\tif p:IsA(\"BasePart\") and p:FindFirstChild(at.Name) then\n\t\tlocal w = Instance.new(\"Weld\")\n\t\tw.Name = \"AccessoryWeld\"\n\t\tw.Part0 = h\n\t\tw.Part1 = p\n\t\tw.C0 = at.CFrame\n\t\tw.C1 = p[at.Name].CFrame\n\t\tw.Parent = h\n\t\tbreak\n\tend\nend\nprint(\"Ajoute sur \" .. rig:GetFullName())\n"
+    },
+    {
+      "id": "enlever-accessoires-tete",
+      "name": "Enlever les cheveux / chapeaux du Rig sélectionné",
+      "project": "Personnages",
+      "category": "Outils",
+      "status": "Terminé",
+      "author": "Claude Code",
+      "date": "2026-11-26",
+      "description": "Commande Studio : enlève tous les accessoires attachés à la tête du Rig sélectionné (cheveux, chapeaux, lunettes) et garde le reste.",
+      "location": "Barre de commande de Studio (à coller, pas un script du jeu)",
+      "language": "lua",
+      "code": "-- Enlève les accessoires de la tête (cheveux, chapeaux, lunettes...) du Rig sélectionné\n-- Garde le reste (équipement à la taille, etc.). Ctrl+Z pour annuler.\n-- Sélectionne le Rig, colle tout dans la barre de commande en bas de Studio et fais Ctrl+Entrée\nlocal s = game:GetService(\"Selection\"):Get()[1]\nlocal rig = s and (s:FindFirstChildOfClass(\"Humanoid\") and s or s:FindFirstAncestorWhichIsA(\"Model\"))\nif not rig then\n\twarn(\"Selectionne un Rig d'abord !\")\n\treturn\nend\n\nlocal n = 0\nfor _, a in rig:GetChildren() do\n\tif a:IsA(\"Accessory\") and a:FindFirstChild(\"Handle\") then\n\t\tlocal w = a.Handle:FindFirstChild(\"AccessoryWeld\")\n\t\tif w and w.Part1 and w.Part1.Name == \"Head\" then\n\t\t\ta:Destroy()\n\t\t\tn += 1\n\t\tend\n\tend\nend\nprint(n .. \" accessoire(s) de tete enleve(s)\")\n"
     }
   ]
 }
