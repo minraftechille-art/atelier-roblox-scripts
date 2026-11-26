@@ -3,6 +3,7 @@
 Toutes les étapes importantes du jeu, de la plus récente à la plus ancienne.
 
 ## 2026-11-26
+- Liste des tenues des personnages (lenin, blanche, erren, miquassa) avec les IDs de la boutique : [docs/PERSONNAGES.md](docs/PERSONNAGES.md).
 - Deux commandes Studio pour habiller les personnages : [ajouter un accessoire](scripts/outils/ajouter-accessoire.lua) (cheveux, chapeau, ceinture…) sur le Rig sélectionné, et [enlever les accessoires de la tête](scripts/outils/enlever-accessoires-tete.lua).
 
 ## 2026-11-17
