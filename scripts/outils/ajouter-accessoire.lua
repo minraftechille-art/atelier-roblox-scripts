@@ -25,9 +25,11 @@ rig:FindFirstChildOfClass("Humanoid"):AddAccessory(a)
 local h = a.Handle
 h.CanCollide = false
 h.Massless = true
--- en mode éditeur, AddAccessory place l'accessoire mais ne le soude pas : on le soude nous-mêmes
+-- AddAccessory attache normalement l'accessoire (AccessoryRigidConstraint).
+-- Si ce n'est pas le cas, on le soude nous-mêmes pour qu'il ne tombe pas en jeu.
 local at = h:FindFirstChildWhichIsA("Attachment")
-for _, p in rig:GetChildren() do
+local attache = h:FindFirstChild("AccessoryRigidConstraint") or h:FindFirstChild("AccessoryWeld")
+for _, p in (attache and {} or rig:GetChildren()) do
 	if p:IsA("BasePart") and p:FindFirstChild(at.Name) then
 		local w = Instance.new("Weld")
 		w.Name = "AccessoryWeld"

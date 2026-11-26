@@ -9,6 +9,8 @@
 -- Enlève les accessoires de la tête (cheveux, chapeaux, lunettes...) du Rig sélectionné
 -- Garde le reste (équipement à la taille, etc.). Ctrl+Z pour annuler.
 -- Sélectionne le Rig, colle tout dans la barre de commande en bas de Studio et fais Ctrl+Entrée
+local TETE = {HairAttachment = true, HatAttachment = true, FaceFrontAttachment = true, FaceCenterAttachment = true}
+
 local s = game:GetService("Selection"):Get()[1]
 local rig = s and (s:FindFirstChildOfClass("Humanoid") and s or s:FindFirstAncestorWhichIsA("Model"))
 if not rig then
@@ -19,10 +21,13 @@ end
 local n = 0
 for _, a in rig:GetChildren() do
 	if a:IsA("Accessory") and a:FindFirstChild("Handle") then
-		local w = a.Handle:FindFirstChild("AccessoryWeld")
-		if w and w.Part1 and w.Part1.Name == "Head" then
-			a:Destroy()
-			n += 1
+		-- on regarde où l'accessoire s'accroche : cheveux, chapeau ou visage = tête
+		for _, at in a.Handle:GetChildren() do
+			if at:IsA("Attachment") and TETE[at.Name] then
+				a:Destroy()
+				n += 1
+				break
+			end
 		end
 	end
 end
