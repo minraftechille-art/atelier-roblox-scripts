@@ -14,6 +14,7 @@ Chaque script est rangé dans le dossier de sa catégorie. En haut de chaque fic
 | Script | Catégorie | Emplacement dans Studio |
 |---|---|---|
 | [Lave mortelle](gameplay/lave-mortelle.lua) | Gameplay | `Workspace > Ile > Volcan > Lave` (Script) |
+| [Animations des titans](gameplay/animations-titans.lua) | Gameplay | `StarterPlayer > StarterPlayerScripts > AnimationsTitans` (LocalScript) |
 | [Bâtiments style SNK](outils/batiments-snk.lua) | Outils | `ServerStorage > Batiments` (ModuleScript) |
 | [Générateur de terrain](outils/ile-generateur.lua) | Outils | `ServerStorage > IleGenerateur` (ModuleScript) |
 | [Fusion anti-lag](outils/fusion-maison.lua) | Outils | `ServerStorage > FusionMaison` (ModuleScript) |

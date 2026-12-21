@@ -3,6 +3,7 @@
 Toutes les étapes importantes du jeu, de la plus récente à la plus ancienne.
 
 ## 2026-12-21
+- **Animations des titans** : respiration, marche, attaque, écrasement, « attraper et manger », cri et regard ([script](scripts/gameplay/animations-titans.lua)).
 - **Camp d'entraînement** (style SNK) créé dans Blender et importé sur la map collaborative (`Workspace.Camp_SNK`, 214 pièces) : palissade, porte, 3 tours de guet, 2 dortoirs, réfectoire, écurie, 5 portiques d'équilibre, 4 faux titans, zone de combat. Le script Blender est gardé sur le PC du projet (dossier Camp_SNK).
 
 ## 2026-11-26
